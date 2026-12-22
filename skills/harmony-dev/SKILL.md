@@ -1,6 +1,6 @@
 ---
 name: harmony-dev
-description: HarmonyOS NEXT 开发与排障（ArkTS / ArkUI / Stage 模型 / UIAbility / HAR / HSP / hvigor / ohpm / 权限与签名）。当用户涉及 .ets 文件、@Component/@Entry、@State/@Local/@Param、module.json5、oh-package.json5、hvigorw、hdc、DevEco 构建失败或 ArkTS 编译报错时使用。HarmonyOS NEXT development and troubleshooting with ArkTS, ArkUI, Stage model, hvigor, ohpm, hdc and DevEco Studio.
+description: HarmonyOS NEXT 开发与排障（ArkTS / ArkUI / Stage 模型 / UIAbility / HAR / HSP / hvigor / ohpm / 权限与签名）。统一使用状态管理 V2（@ComponentV2 / @Local / @Param / @Event / @ObservedV2 / @Trace / @Monitor / @Computed）与 MVVM + UDF 架构。当用户涉及 .ets 文件、module.json5、oh-package.json5、hvigorw、hdc、DevEco 构建失败或 ArkTS 编译报错时使用。HarmonyOS NEXT development and troubleshooting with ArkTS, ArkUI, state management V2, MVVM, Stage model, hvigor, ohpm, hdc and DevEco Studio.
 license: MIT
 metadata:
   family: mobile
@@ -12,7 +12,8 @@ metadata:
 ## 先读（按任务挑）
 
 - `references/arkts.md` — ArkTS 严格模式限制与常用写法
-- `references/arkui-state.md` — 状态管理 V1/V2、组件与页面生命周期、列表
+- `references/arkui-state.md` — 状态管理 V2 修饰符（V2 优先，禁止新代码用 V1）、生命周期、列表、复用
+- `references/architecture.md` — MVVM + UDF：分层、ViewModel（@ObservedV2）、一次性消息
 - `references/project-structure.md` — Stage 模型、模块类型、资源、路由、权限、签名
 - `references/gotchas.md` — 高频踩坑
 
@@ -20,9 +21,10 @@ metadata:
 
 1. 先看 `build-profile.json5`、`oh-package.json5`、`module.json5` 与 DevEco 工程结构，确认 API 版本与现有写法。
 2. 严格符合 ArkTS 语法（无 any/unknown、对象字面量必须有显式类型、无结构类型）。
-3. 状态管理选定 V1 或 V2 后保持一致，不在同一组件/数据模型里混用。
-4. 遵循 Stage 模型：页面用 `Navigation` + `NavPathStack`（推荐）或既有路由方式；能力通过 `@kit.*` 导入。
-5. 权限先声明后动态申请；长任务交给 TaskPool/Worker，不阻塞 UI 线程。
+3. **状态管理全部使用 V2 修饰符**：`@ComponentV2`、`@Local`、`@Param`、`@Once`、`@Event`、`@ObservedV2` + `@Trace`、`@Monitor`、`@Computed`；新代码不用 `@State`/`@Prop`/`@Link`/`@Observed` 等 V1 装饰符，V1 与 V2 不混用（见 `arkui-state.md`）。
+4. **采用 MVVM + UDF**：页面只渲染与转发用户操作；ViewModel 为 `@ObservedV2` 纯 ArkTS 类，`@Trace` 状态向下，方法调用/`@Event` 事件向上；一次性消息（Toast/弹窗/导航）走回调事件，不放进持久状态（见 `architecture.md`）。
+5. 遵循 Stage 模型：页面用 `Navigation` + `NavPathStack`（推荐）或既有路由方式；能力通过 `@kit.*` 导入。
+6. 权限先声明后动态申请；长任务交给 TaskPool/Worker，不阻塞 UI 线程。
 
 ## 验证
 

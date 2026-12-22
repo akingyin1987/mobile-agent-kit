@@ -33,7 +33,10 @@
 ## HarmonyOS
 
 - [ ] 符合 ArkTS 严格模式（无 any/unknown、对象字面量有显式类型）
-- [ ] 状态管理 V1/V2 不混用；嵌套对象可观察
+- [ ] 全部使用 V2 状态修饰符（`@ComponentV2`/`@Local`/`@Param`/`@Event`/`@ObservedV2`/`@Trace`），未使用或混用 V1
+- [ ] MVVM 分层正确：页面不直接访问网络/数据库；ViewModel 为 `@ObservedV2` 纯 ArkTS 类
+- [ ] UDF：状态向下（`@Trace` 字段/`@Computed`），事件向上（方法调用/`@Event`）；未修改 `@Param`
+- [ ] 一次性消息（Toast/弹窗/导航）走事件回调，未放进持久状态
 - [ ] 权限在 `module.json5` 声明并动态申请
 - [ ] 长任务不阻塞 UI 线程（TaskPool / Worker）
 - [ ] 资源与多设备限定词配置正确
