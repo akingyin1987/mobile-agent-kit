@@ -1,6 +1,6 @@
 ---
 name: android-dev
-description: Android 开发与排障（Kotlin / Gradle / Jetpack Compose / Room / Hilt / R8 / ANR / targetSdk）。当用户涉及 build.gradle.kts、libs.versions.toml、Compose UI 与重组、ViewModel/Flow、模块化、权限适配、卡顿、混淆崩溃、构建失败时使用。Android development and troubleshooting for Kotlin, Gradle, Jetpack Compose, Room, Hilt, R8, ProGuard, ANR and targetSdk upgrades.
+description: Android 开发与排障（Kotlin / Gradle / Jetpack Compose / Room / Hilt / R8 / ANR / targetSdk）。覆盖 Compose 性能优化、MVVM + Clean Architecture + UDF（数据向下、事件向上）、StateFlow 与一次性消息（EventFlow / SideEffect）。当用户涉及 build.gradle.kts、libs.versions.toml、Compose UI 与重组、ViewModel/Flow、模块化、权限适配、卡顿、混淆崩溃、构建失败时使用。Android development and troubleshooting for Kotlin, Gradle, Jetpack Compose, Room, Hilt, R8, ProGuard, ANR, targetSdk, Compose performance, MVVM, Clean Architecture and unidirectional data flow.
 license: MIT
 metadata:
   family: mobile
@@ -12,16 +12,20 @@ metadata:
 ## 先读（按任务挑）
 
 - `references/gradle.md` — 版本目录、构建脚本、模块化、变体、R8
-- `references/compose.md` — 状态提升、稳定性、副作用、列表性能、导航
+- `references/architecture.md` — MVVM + Clean Architecture + UDF（数据向下、事件向上）
+- `references/state-events.md` — UiState 与一次性消息（EventFlow / SideEffect / LaunchedEffect）
+- `references/compose.md` — 状态提升、稳定性、副作用、列表、导航
+- `references/compose-performance.md` — Compose 性能诊断与优化（稳定性、重组范围、Lazy 列表、Baseline Profile）
 - `references/gotchas.md` — 高频踩坑（主线程、泄漏、targetSdk、16 KB 等）
 
 ## 工作方式
 
 1. 先看 `libs.versions.toml`、`build.gradle.kts`、模块结构，确认 AGP / Kotlin / Compose / KSP 版本与现有约定，**不凭空写版本号**。
-2. 遵循既有架构（DI 方式、状态管理、导航、网络、存储），新代码贴合现有模式。
-3. 状态用 UDF：ViewModel 暴露不可变 `UiState`，UI 只读并发送事件。
+2. 遵循既有架构（分层、DI 方式、状态管理、导航、网络、存储），新代码贴合现有模式；架构细节见 `architecture.md`。
+3. 状态用 UDF：ViewModel 暴露唯一不可变 `UiState`（StateFlow），数据向下；用户操作以事件向上；一次性消息（Toast/弹窗/导航）用独立 `EventFlow`，**不要塞进 UiState**（见 `state-events.md`）。
 4. 协程注意作用域与调度器；IO 用注入的 `Dispatchers.IO`，不阻塞主线程。
 5. 改动涉及构建脚本时，优先用 version catalog 与 convention plugin，不重复硬编码。
+6. 性能问题先度量（Layout Inspector / 编译器报告 / Macrobenchmark）再优化，见 `compose-performance.md`。
 
 ## 验证
 

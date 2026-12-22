@@ -19,7 +19,11 @@
 
 ## Android
 
-- [ ] Compose 参数稳定，避免无意义重组；Lazy 列表有稳定 key
+- [ ] 分层正确：UI 不直接调 Repository；domain 不依赖 Android；DTO 未泄漏到 UI
+- [ ] 单一 `StateFlow<UiState>`，数据向下、事件向上；UiState 不可变
+- [ ] 一次性消息（Toast / 弹窗 / 导航）走 `EventFlow`，未塞进 UiState；`SideEffect` 未用于发事件
+- [ ] Compose 参数稳定，避免无意义重组；Lazy 列表有稳定 key 与 contentType
+- [ ] 高频状态读取已下放到 lambda（offset / graphicsLayer / drawBehind）
 - [ ] `remember` / `rememberSaveable` 使用得当，配置变更不丢状态
 - [ ] R8 / 序列化 / 反射相关 keep 规则已补
 - [ ] 新增权限已在 manifest 声明并按版本动态申请

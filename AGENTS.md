@@ -41,7 +41,7 @@ npx skills add . -g -y                         # 用 skills CLI 安装（WorkBud
 | 任务 | 读取 |
 |---|---|
 | 需求规划、多步骤任务编排 | `skills/mobile-workflow/SKILL.md` |
-| Android / Kotlin / Gradle / Compose / Room / Hilt / R8 | `skills/android-dev/SKILL.md` |
+| Android / Kotlin / Gradle / Compose / Room / Hilt / R8 / MVVM+Clean+UDF / Compose 性能 | `skills/android-dev/SKILL.md` |
 | HarmonyOS / ArkTS / ArkUI / Stage / HAR / hvigor / ohpm | `skills/harmony-dev/SKILL.md` |
 | KMP / Compose Multiplatform / expect-actual / iOS 集成 | `skills/kmp-cmp/SKILL.md` |
 | 代码评审、提交前检查 | `skills/mobile-review/SKILL.md` |
