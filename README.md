@@ -84,11 +84,16 @@ scripts/sync.mjs       同步脚本（Node 18+，零依赖）
 | `mobile-review` | 提交前评审、PR 审查 | `checklist.md` |
 | `mobile-verify` | 构建 / 安装 / 测试 / 真机模拟器 | `commands.md` |
 
-## 发布到 skills.sh
+## 发布与收录（npx skills find 可搜到）
 
-1. 推送到 GitHub：`git init && git add . && git commit -m "init" && gh repo create mobile-agent-kit --public --source . --push`
-2. 任何人都可以 `npx skills add <你的用户名>/mobile-agent-kit -g -y`；`skills.sh` 会按仓库收录。
-3. 仓库结构无需改动：`skills/<name>/SKILL.md` 就是 `skills` CLI 的默认发现路径。
+1. 推送到公开 GitHub 仓库：`git init && git add . && git commit -m "init" && git push -u origin main`
+2. 带遥测执行一次安装，触发 skills.sh 收录（不要设置 `DISABLE_TELEMETRY` / `DO_NOT_TRACK`）：
+   ```bash
+   npx skills add <owner>/mobile-agent-kit -a claude-code -s '*' -y
+   ```
+3. 几分钟后 `https://skills.sh/<owner>/mobile-agent-kit` 可访问，`npx skills find mobile` / `find android` / `find harmony` / `find kmp` 可搜到；`--owner <owner>` 可只看本仓库。
+4. 仓库结构无需改动：`skills/<name>/SKILL.md` 是默认发现路径；`skills.sh.json` 控制仓库页分组；`name` 与 `description` 中的中英文关键词决定搜索匹配，排序主要按安装量。
+5. 建议在 GitHub 仓库设置里补充 Description 和 Topics（`android`、`kotlin`、`harmonyos`、`arkts`、`kmp`、`compose-multiplatform`、`agent-skills`）。
 
 ## 维护规则
 

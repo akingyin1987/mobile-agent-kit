@@ -1,6 +1,6 @@
 ---
 name: harmony-dev
-description: HarmonyOS NEXT 开发与排障（ArkTS / ArkUI / Stage 模型 / UIAbility / HAR / HSP / hvigor / ohpm / 权限与签名）。当用户涉及 .ets 文件、@Component/@Entry、@State/@Local/@Param、module.json5、oh-package.json5、hvigorw、hdc、DevEco 构建失败或 ArkTS 编译报错时使用。
+description: HarmonyOS NEXT 开发与排障（ArkTS / ArkUI / Stage 模型 / UIAbility / HAR / HSP / hvigor / ohpm / 权限与签名）。当用户涉及 .ets 文件、@Component/@Entry、@State/@Local/@Param、module.json5、oh-package.json5、hvigorw、hdc、DevEco 构建失败或 ArkTS 编译报错时使用。HarmonyOS NEXT development and troubleshooting with ArkTS, ArkUI, Stage model, hvigor, ohpm, hdc and DevEco Studio.
 license: MIT
 metadata:
   family: mobile

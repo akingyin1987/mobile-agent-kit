@@ -1,6 +1,6 @@
 ---
 name: mobile-review
-description: 移动端代码评审与提交前自查。用于审查 diff、PR 或准备提交的改动，聚焦生命周期、并发、权限隐私、构建体积、安全、跨端边界与可测试性。当用户说"review 一下""帮我看看这个改动""提交前检查"时使用。
+description: 移动端代码评审与提交前自查（Android / HarmonyOS / KMP）。用于审查 diff、PR 或准备提交的改动，聚焦生命周期、并发、权限隐私、构建体积、安全、跨端边界与可测试性。当用户说"review 一下""帮我看看这个改动""提交前检查"时使用。Mobile code review checklist and pre-commit self-check.
 license: MIT
 metadata:
   family: mobile

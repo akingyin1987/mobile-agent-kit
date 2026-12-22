@@ -1,6 +1,6 @@
 ---
 name: android-dev
-description: Android 开发与排障（Kotlin / Gradle / Jetpack Compose / Room / Hilt / R8）。当用户涉及 build.gradle.kts、libs.versions.toml、Compose UI 与重组、ViewModel/Flow、模块化、权限与 targetSdk 适配、ANR/卡顿、混淆崩溃、构建失败时使用。
+description: Android 开发与排障（Kotlin / Gradle / Jetpack Compose / Room / Hilt / R8 / ANR / targetSdk）。当用户涉及 build.gradle.kts、libs.versions.toml、Compose UI 与重组、ViewModel/Flow、模块化、权限适配、卡顿、混淆崩溃、构建失败时使用。Android development and troubleshooting for Kotlin, Gradle, Jetpack Compose, Room, Hilt, R8, ProGuard, ANR and targetSdk upgrades.
 license: MIT
 metadata:
   family: mobile

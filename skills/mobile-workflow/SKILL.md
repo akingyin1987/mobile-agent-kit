@@ -1,6 +1,6 @@
 ---
 name: mobile-workflow
-description: 移动端需求编排流程。用于多步骤功能开发、重构或排障：调研代码库、输出垂直切片计划、逐切片实现与验证、最后评审。当用户说"帮我规划/实现一个功能""重构这个模块""加个页面""做个方案"且涉及 Android、HarmonyOS 或 KMP/CMP 时使用。
+description: 移动端需求编排流程。用于多步骤功能开发、重构或排障：调研代码库、输出垂直切片计划、逐切片实现与验证、最后评审。当用户说"帮我规划/实现一个功能""重构这个模块""加个页面""做个方案"且涉及 Android、HarmonyOS 或 KMP/CMP 时使用。Mobile feature planning and implementation workflow: research, vertical-slice plan, implement, verify, review.
 license: MIT
 metadata:
   family: mobile

@@ -1,6 +1,6 @@
 ---
 name: mobile-verify
-description: 移动端构建、安装与测试验证。用于确认改动是否真正可用：执行 gradle / hvigor / ohpm 构建、lint、单测、安装到模拟器或真机、截图取证。当用户说"验证一下""跑一下测试""构建不过""装到手机上看看"时使用。
+description: 移动端构建、安装与测试验证（Android / HarmonyOS / KMP）。用于确认改动是否真正可用：执行 gradle / hvigor / ohpm 构建、lint、单测、安装到模拟器或真机、截图取证。当用户说"验证一下""跑一下测试""构建不过""装到手机上看看"时使用。Build, install, lint, test and verify mobile apps.
 license: MIT
 metadata:
   family: mobile
