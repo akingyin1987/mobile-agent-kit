@@ -1,5 +1,7 @@
 # mobile-agent-kit
 
+[![skills.sh](https://img.shields.io/badge/skills.sh-mobile--agent--kit-blue)](https://skills.sh/akingyin1987/mobile-agent-kit)
+
 跨 Agent 的移动开发技能包，面向 Android、HarmonyOS（NEXT）与 KMP / Compose Multiplatform。
 
 设计原则：**一份内容源 + 薄适配层**。`skills/` 下的 `SKILL.md` 与 `references/` 是唯一事实来源；Claude Code、Codex、Gemini CLI、Cursor、Trae、WorkBuddy 等通过 `npx skills` 或 `scripts/sync.mjs` 消费同一份内容。
