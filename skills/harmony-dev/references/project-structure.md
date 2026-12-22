@@ -36,8 +36,18 @@ oh-package.json5
 
 ## 路由与页面注册
 
-- `Navigation` 方式：在页面内维护 `NavPathStack`，`NavDestination` 通过 builder 映射。
-- `router` 方式：页面需在 `resources/base/profile/main_pages.json` 注册。
+- 推荐 `Navigation` + `NavPathStack` + `NavDestination`：页面内维护 `NavPathStack`，`NavDestination` 通过 builder 映射；不再新增 `router` 页面。
+- 大型工程可用**系统路由表**解耦：`module.json5` 的 `routerMap` 指向 `resources/base/profile/` 下的路由表配置（如 `route_map.json`），按名称跳转，模块间不直接 import 页面（以工程 API 版本支持为准）。
+- 存量 `router` 方式：页面需在 `resources/base/profile/main_pages.json` 注册；与 Navigation 不混用两套。
+- 页面参数用明确类型，不传大对象或 UI 对象。
+
+## 安全与隐私
+
+- 权限最小化：`module.json5` 只声明实际需要的权限，运行时用 `abilityAccessCtrl` 动态申请并处理拒绝场景。
+- 敏感数据（token、密码、密钥）不要明文放 Preferences/文件，使用 Asset Store Kit（`@kit.AssetStoreKit`）或 HUKS（`@kit.UniversalKeystoreKit`）。
+- 网络只走 HTTPS，不硬编码密钥/内网地址，不关闭证书校验。
+- `hilog` 日志脱敏，release 关闭调试日志。
+- 签名证书/Profile 不进仓库，不提交敏感配置。
 
 ## 权限
 

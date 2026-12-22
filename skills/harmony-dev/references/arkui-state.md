@@ -61,7 +61,8 @@ struct CounterView {
 ## 约束与注意
 
 - `@Local` 必须本地初始化；`@Param` 不允许在子组件内赋值，修改需通过 `@Event` 通知父组件或调用 ViewModel 方法。
-- 被观察的类必须标注 `@ObservedV2`，需要观察的字段必须逐个标 `@Trace`；未标 `@Trace` 的字段变化不会刷新 UI。
+- 被观察的类必须标注 `@ObservedV2`，需要观察的字段必须逐个标 `@Trace`；未标 `@Trace` 的字段变化不会刷新 UI。**只给真正驱动 UI 刷新的字段加 `@Trace`**，不需要观察的内部字段不加，减少无效刷新。
+- `@Param` 只在初始化时接收父组件值、之后不再变化的场景配 `@Once`；`@Param` 频繁变化会触发子组件刷新，传入前先确认粒度。
 - 数组/对象嵌套：嵌套类也要 `@ObservedV2` + `@Trace`；整体替换数组会触发更新，修改数组内对象字段依赖该对象字段的 `@Trace`。
 - `@ComponentV2` 组件不能与 `@Component`（V1）组件在同一棵组件树里混用；迁移时整块迁移。
 - `@ObservedV2` 类不要混用 V1 装饰符（`@Observed`、`@State` 等）。
@@ -77,8 +78,9 @@ struct CounterView {
 ## 组件复用与列表
 
 - 长列表用 `LazyForEach` + 实现 `IDataSource`，`keyGenerator` 必须稳定唯一；数据变化用 `notifyDataReload` / `notifyDataAdd` 等精准刷新。
-- 可复用组件用 `@Reusable` 标注，在 `aboutToReuse` 中重置与入参相关的状态。
-- 列表项避免在 `build` 里做重计算；计算逻辑放 ViewModel 或 `@Computed`。
+- 设置 `cachedCount` 控制预加载数量（按列表项复杂度调整，不宜过大）。
+- 可复用组件用 `@Reusable` 标注，在 `aboutToReuse(params)` 中重置与入参相关的状态。
+- 列表项避免在 `build` 里做重计算；计算逻辑放 ViewModel 或 `@Computed`；列表项拆为子组件缩小刷新范围。
 
 ## 路由
 

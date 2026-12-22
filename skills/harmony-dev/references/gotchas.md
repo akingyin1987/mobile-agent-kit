@@ -37,5 +37,22 @@
 
 ## 适配
 
-- 忽略折叠屏/平板断点 → 布局拉伸；使用限定词资源与断点布局。
+- 忽略折叠屏/平板断点 → 布局拉伸；使用限定词资源与断点布局（`GridRow`/`GridCol`、`@ohos.mediaquery`）。
 - 硬编码 px 而非 vp/fp → 不同密度设备显示异常。
+- 新页面使用 `router` 而未用 `Navigation` → 与项目约定不一致；Navigation 页面注意 `NavDestination` 的 `onShown`/`onHidden` 生命周期。
+- 系统路由表配置路径与 `module.json5` 的 `routerMap` 不一致 → 跳转失败。
+
+## 性能
+
+- 长列表用 `ForEach` 而非 `LazyForEach` → 数据量大时卡顿。
+- `LazyForEach` 未设置 `cachedCount` 或 `keyGenerator` 不稳定 → 滑动白屏/错位。
+- `@Reusable` 组件在 `aboutToReuse` 中未重置状态 → 列表项内容串位。
+- `@Trace` 标注了不需要观察的字段 → 无谓刷新；`build()` 里做排序/格式化 → 掉帧。
+- 启动阶段同步初始化第三方 SDK / 全量拉取数据 → 冷启动慢。
+- 用 `release` 包测性能前未关闭调试日志/未开混淆 → 数据不准。
+
+## 安全
+
+- 敏感数据明文存 Preferences 或文件 → 泄漏风险；用 Asset Store Kit / HUKS。
+- 日志打印手机号、token、身份证等 → 隐私违规。
+- 权限声明与功能无关或未动态申请 → 审核/运行失败。

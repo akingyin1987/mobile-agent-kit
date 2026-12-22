@@ -77,6 +77,8 @@ export class HomeViewModel {
 
 ```ts
 // pages/HomePage.ets
+import { promptAction } from '@kit.ArkUI';
+
 @Entry
 @ComponentV2
 struct HomePage {
@@ -88,7 +90,7 @@ struct HomePage {
       if (e.type === 'toast' && e.message) {
         promptAction.showToast({ message: e.message });
       } else if (e.type === 'navigate' && e.route) {
-        this.pathStack.pushPath({ name: e.route });
+        this.pathStack.pushPathByName(e.route, '');
       }
     });
     this.vm.load();

@@ -37,9 +37,11 @@
 - [ ] MVVM 分层正确：页面不直接访问网络/数据库；ViewModel 为 `@ObservedV2` 纯 ArkTS 类
 - [ ] UDF：状态向下（`@Trace` 字段/`@Computed`），事件向上（方法调用/`@Event`）；未修改 `@Param`
 - [ ] 一次性消息（Toast/弹窗/导航）走事件回调，未放进持久状态
-- [ ] 权限在 `module.json5` 声明并动态申请
+- [ ] 权限在 `module.json5` 声明并动态申请；敏感数据用 Asset Store Kit / HUKS，日志脱敏
 - [ ] 长任务不阻塞 UI 线程（TaskPool / Worker）
-- [ ] 资源与多设备限定词配置正确
+- [ ] 长列表用 `LazyForEach` + 稳定 key + `cachedCount`；可复用组件标 `@Reusable` 且 `aboutToReuse` 重置状态
+- [ ] `build()` 无重计算；`@Trace` 仅标必要字段；页面销毁释放监听
+- [ ] 资源与多设备限定词配置正确；布局使用断点/弹性布局而非固定 px
 - [ ] HAR/HSP 导出接口与版本号更新
 
 ## KMP / CMP

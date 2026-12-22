@@ -81,7 +81,7 @@ scripts/sync.mjs       同步脚本（Node 18+，零依赖）
 |---|---|---|
 | `mobile-workflow` | 多步骤需求、规划、切片实施 | `plan-template.md` |
 | `android-dev` | Kotlin / Gradle / Compose / Room / Hilt / R8 / ANR / MVVM+Clean+UDF / Compose 性能 | `architecture.md`、`state-events.md`、`compose-performance.md`、`gradle.md`、`compose.md`、`gotchas.md` |
-| `harmony-dev` | ArkTS / ArkUI / Stage / HAR / hvigor / ohpm / 权限签名 / V2 状态 / MVVM | `architecture.md`、`arkui-state.md`、`arkts.md`、`project-structure.md`、`gotchas.md` |
+| `harmony-dev` | ArkTS / ArkUI / Stage / HAR / hvigor / ohpm / 权限签名 / V2 状态 / MVVM / 性能 / 多端 | `best-practices.md`、`performance.md`、`architecture.md`、`arkui-state.md`、`arkts.md`、`project-structure.md`、`gotchas.md` |
 | `kmp-cmp` | KMP / CMP / expect-actual / iOS 集成 | `structure.md`、`cmp.md`、`ios-integration.md`、`gotchas.md` |
 | `mobile-review` | 提交前评审、PR 审查 | `checklist.md` |
 | `mobile-verify` | 构建 / 安装 / 测试 / 真机模拟器 | `commands.md` |
