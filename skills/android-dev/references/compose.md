@@ -29,8 +29,8 @@
 
 ## 导航
 
-- 优先类型安全路由（Navigation Compose 2.8+ 的 `@Serializable` 路由）。
-- 页面级 ViewModel 通过导航作用域获取，跨页面共享数据放 repository 或共享 ViewModel。
+- 新项目优先 **Navigation 3**（NavKey + `rememberNavBackStack` + `entryProvider` + `NavDisplay`）；存量 Navigation Compose 2.8+ 项目继续用类型安全路由（`@Serializable`）。完整实践见 `navigation.md`。
+- 页面级 ViewModel 以导航 entry 为作用域；跨页面共享数据放 repository 或共享 ViewModel。
 - 收集 UI 状态用 `collectAsStateWithLifecycle()`。
 
 ## 测试与预览

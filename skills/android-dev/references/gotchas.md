@@ -17,6 +17,16 @@
 - `rememberSaveable` 只能保存可 Bundle 化的数据；复杂对象需自定义 Saver。
 - Lazy 列表缺 key 导致状态错位（如输入框内容串行）。
 
+## 导航
+
+- Navigation 3 的 Key 里放 lambda / Context / 大对象 → 无法序列化保存；Key 只放 id 等基本类型。
+- 用 `remember { mutableStateListOf(...) }` 代替 `rememberNavBackStack` → 进程重建后返回栈丢失。
+- 页面 Composable 直接持有并修改 backStack → 页面无法独立预览/测试；改为接收回调。
+- `NavDisplay` 未传 `onBack` → 系统返回无响应。
+- 自定义 `Scene` 未正确实现 `equals`/`hashCode` → 转场动画与 Overlay 状态异常。
+- 需要 entry 级 ViewModel 却没加 `rememberViewModelStoreNavEntryDecorator()` → ViewModel 作用域退回到 Activity。
+- Nav2 中用字符串拼接路由或用全局 `navController` 单例 → 路由拼写错误、耦合；用 `@Serializable` 类型安全路由。
+
 ## 构建与依赖
 
 - 升级 Kotlin 后忘同步 KSP / Compose 编译器插件 / serialization 插件 → 编译失败。

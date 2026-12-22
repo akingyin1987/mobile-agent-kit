@@ -22,6 +22,8 @@
 - [ ] 分层正确：UI 不直接调 Repository；domain 不依赖 Android；DTO 未泄漏到 UI
 - [ ] 单一 `StateFlow<UiState>`，数据向下、事件向上；UiState 不可变
 - [ ] 一次性消息（Toast / 弹窗 / 导航）走 `EventFlow`，未塞进 UiState；`SideEffect` 未用于发事件
+- [ ] 导航：新项目用 Navigation 3（Key 可序列化、`rememberNavBackStack`、页面不直接操作 backStack）；存量 Nav2 用类型安全路由
+- [ ] 页面级 ViewModel 作用域正确（Nav3 需 `rememberViewModelStoreNavEntryDecorator()`），跨页面数据走 repository / 共享 ViewModel
 - [ ] Compose 参数稳定，避免无意义重组；Lazy 列表有稳定 key 与 contentType
 - [ ] 高频状态读取已下放到 lambda（offset / graphicsLayer / drawBehind）
 - [ ] `remember` / `rememberSaveable` 使用得当，配置变更不丢状态
