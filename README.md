@@ -98,7 +98,7 @@ scripts/sync.mjs       同步脚本（Node 18+，零依赖）
 ## 维护规则
 
 1. 只改 `skills/`，改完重新 `sync` 或 `npx skills update`。
-2. `SKILL.md` 的 frontmatter 只保留可移植字段（`name`、`description`，可选 `license`、`compatibility`、`metadata`），`name` 用小写连字符且与目录名一致。
+2. `SKILL.md` 的 frontmatter 只保留可移植字段（`name`、`description`，可选 `license`、`compatibility`、`metadata`），`name` 用小写连字符且与目录名一致；`description` 不要出现 `: `（YAML 解析失败会导致该 skill 被直接跳过），需要时用引号包裹。
 3. 每个 `SKILL.md` 控制在 200 行以内；长内容拆到 `references/`。
 4. 新踩的坑追加到对应 `references/gotchas.md`。
 5. 平台版本以目标项目实际配置为准，技能包里不写死版本号。

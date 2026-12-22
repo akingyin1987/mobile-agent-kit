@@ -29,7 +29,7 @@ npx skills add . -g -y                         # 用 skills CLI 安装（WorkBud
 ## 规则
 
 - `skills/` 是唯一内容源。不要直接改 `.claude/skills/`、`.agents/skills/`、`.workbuddy-ai/skills/`、`.trae/skills/`、`.cursor/`、`.gemini/` 下的生成内容，改完源文件重新执行 `sync`。
-- `SKILL.md` 只保留可移植 frontmatter：`name`（小写连字符，与目录名一致）、`description`（可选 `license`、`compatibility`、`metadata`）。不要写 `context`、`allowed-tools`、`model`、`hooks` 等 Claude 专有字段。
+- `SKILL.md` 只保留可移植 frontmatter：`name`（小写连字符，与目录名一致）、`description`（可选 `license`、`compatibility`、`metadata`）。不要写 `context`、`allowed-tools`、`model`、`hooks` 等 Claude 专有字段；`description` 避免出现 `: `（会导致 YAML 解析失败、skill 被跳过）。
 - 每个 `SKILL.md` 控制在 200 行以内；长内容放 `references/`，脚本放 `scripts/`。
 - `description` 写「何时触发」，包含中英文触发词，不写功能摘要。
 - 踩过的坑追加到对应 skill 的 `references/gotchas.md`，不要散落在对话里。
