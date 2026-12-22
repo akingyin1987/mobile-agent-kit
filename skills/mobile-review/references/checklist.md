@@ -1,0 +1,45 @@
+# 评审清单
+
+## 通用
+
+- [ ] 改动范围与需求一致，无无关重构
+- [ ] 错误处理完整，不吞异常
+- [ ] 无硬编码密钥、token、内网地址
+- [ ] 日志不打印用户敏感信息
+- [ ] 新依赖有必要性，版本与现有目录一致
+- [ ] 新增逻辑有对应测试或明确的验证方式
+
+## 生命周期与并发
+
+- [ ] 协程绑定合适作用域（viewModelScope / lifecycleScope / 自定义）
+- [ ] Flow 收集使用生命周期感知方式（`repeatOnLifecycle` / `collectAsStateWithLifecycle`）
+- [ ] 回调、监听器、定时器在销毁时注销
+- [ ] 主线程无 IO、无大计算、无阻塞等待
+- [ ] 共享可变状态有同步或限定单线程访问
+
+## Android
+
+- [ ] Compose 参数稳定，避免无意义重组；Lazy 列表有稳定 key
+- [ ] `remember` / `rememberSaveable` 使用得当，配置变更不丢状态
+- [ ] R8 / 序列化 / 反射相关 keep 规则已补
+- [ ] 新增权限已在 manifest 声明并按版本动态申请
+- [ ] targetSdk 行为变更已评估（通知、前台服务类型、边到边等）
+- [ ] 原生库考虑 16 KB page size 要求（如适用）
+
+## HarmonyOS
+
+- [ ] 符合 ArkTS 严格模式（无 any/unknown、对象字面量有显式类型）
+- [ ] 状态管理 V1/V2 不混用；嵌套对象可观察
+- [ ] 权限在 `module.json5` 声明并动态申请
+- [ ] 长任务不阻塞 UI 线程（TaskPool / Worker）
+- [ ] 资源与多设备限定词配置正确
+- [ ] HAR/HSP 导出接口与版本号更新
+
+## KMP / CMP
+
+- [ ] 共享代码未使用 `java.*` 等 JVM 专属 API
+- [ ] `expect` 与所有平台 `actual` 齐全且签名一致
+- [ ] iOS 主线程调度正确；跨线程回调安全
+- [ ] 新增依赖为 KMP 版本（不是仅 Android/JVM 的 artifact）
+- [ ] 资源改动在两端均可加载
+- [ ] iOS 侧调用方（Swift）与 framework 导出同步更新

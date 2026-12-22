@@ -1,0 +1,13 @@
+# 由 scripts/sync.mjs 生成，不提交
+.claude/skills/
+.agents/skills/
+.workbuddy-ai/skills/
+.trae/skills/
+.cursor/rules/
+.cursor/commands/
+.gemini/commands/
+
+# 本地环境
+node_modules/
+.DS_Store
+Thumbs.db

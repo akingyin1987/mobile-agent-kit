@@ -1,0 +1,21 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "工作流",
+      "description": "从调研、切片计划到实现与验证的移动端需求编排",
+      "skills": ["mobile-workflow"]
+    },
+    {
+      "title": "平台开发",
+      "description": "Android、HarmonyOS NEXT 与 KMP / Compose Multiplatform 开发与排障",
+      "skills": ["android-dev", "harmony-dev", "kmp-cmp"]
+    },
+    {
+      "title": "质量保障",
+      "description": "提交前评审清单与各平台构建、安装、测试验证",
+      "skills": ["mobile-review", "mobile-verify"]
+    }
+  ]
+}
