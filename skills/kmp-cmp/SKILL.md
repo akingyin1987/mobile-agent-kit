@@ -1,6 +1,6 @@
 ---
 name: kmp-cmp
-description: Kotlin Multiplatform 与 Compose Multiplatform 跨端开发（KMP / CMP）。当用户涉及 KMP 工程结构、commonMain/androidMain/iosMain、expect/actual、CMP 共享 UI 与资源、Ktor/SQLDelight/Koin 跨端依赖、iOS framework 集成、版本矩阵或跨端构建失败时使用。Kotlin Multiplatform (KMP) and Compose Multiplatform (CMP) cross-platform development for Android and iOS.
+description: KMP/CMP 跨端开发与排障。当用户处理 Kotlin Multiplatform 或 Compose Multiplatform 工程的 commonMain、expect/actual、共享 UI 与资源、跨端依赖、iOS framework 集成或版本兼容问题时使用。
 license: MIT
 metadata:
   family: mobile

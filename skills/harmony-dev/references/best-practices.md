@@ -6,7 +6,7 @@
 
 - **分层清晰**：页面/组件 → ViewModel → Repository/Model；跨模块用 HAR（静态共享库）或 HSP（动态共享包），feature 之间不互相依赖。
 - **MVVM + UDF**：页面只渲染与转发操作；ViewModel 为 `@ObservedV2` 纯 ArkTS 类，不依赖 UI 组件；状态向下、事件向上（详见 `architecture.md`）。
-- **状态管理只用 V2**：`@ComponentV2`、`@Local`、`@Param`、`@Once`、`@Event`、`@ObservedV2`、`@Trace`、`@Monitor`、`@Computed`、`@Provider`/`@Consumer`；新代码不用 V1（详见 `arkui-state.md`）。
+- **新代码统一用 V2**：`@ComponentV2`、`@Local`、`@Param`、`@Once`、`@Event`、`@ObservedV2`、`@Trace`、`@Monitor`、`@Computed`、`@Provider`/`@Consumer`；新代码不用 V1，存量迁移按目标 API 版本的官方规则处理（详见 `arkui-state.md`）。
 - **单向数据流**：不直接修改 `@Param`；子组件通过 `@Event` 或 ViewModel 方法向上通知。
 - **共享状态**：跨页面用 `AppStorageV2`，需持久化用 `PersistenceV2`；不要用全局可变单例存页面状态。
 - **资源与配置**：字符串、颜色、尺寸放 `resources/`，用 `$r(...)` 引用；多设备用限定词目录，不硬编码。

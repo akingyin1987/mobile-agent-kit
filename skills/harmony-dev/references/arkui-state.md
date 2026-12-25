@@ -1,12 +1,12 @@
 # ArkUI 与状态管理（V2 优先）
 
-**约定：新代码一律使用状态管理 V2 修饰符，不使用 V1。** V1（`@State`/`@Prop`/`@Link`/`@Observed`/`@Watch`）只用于阅读和维护存量代码；V1 与 V2 不能在同一组件树混用。
+**约定：本仓库新代码统一使用状态管理 V2 修饰符，不使用 V1。** V1（`@State`/`@Prop`/`@Link`/`@Observed`/`@Watch`）只用于阅读和维护存量代码；存量迁移按目标 API 版本的[官方 V1/V2 互操作规则](https://developer.huawei.com/consumer/en/doc/HarmonyOS-Guides/arkts-v1-v2-mixusage#1)处理，不把新代码约定当作所有版本的平台限制。
 
 ## V2 装饰符速查
 
 | 装饰符 | 作用 | 使用要点 |
 |---|---|---|
-| `@ComponentV2` | V2 自定义组件 | 替代 `@Component`，与 V1 组件互斥 |
+| `@ComponentV2` | V2 自定义组件 | 新组件统一用它，替代 `@Component` |
 | `@Local` | 组件内部状态 | 必须在本地初始化；可观察基本类型、对象、数组 |
 | `@Param` | 父组件传入，单向只读 | 子组件不能直接修改；需本地默认值或由父传入 |
 | `@Once` | 配合 `@Param`，只接受首次传入 | 初始化后忽略后续父组件更新 |
@@ -64,8 +64,8 @@ struct CounterView {
 - 被观察的类必须标注 `@ObservedV2`，需要观察的字段必须逐个标 `@Trace`；未标 `@Trace` 的字段变化不会刷新 UI。**只给真正驱动 UI 刷新的字段加 `@Trace`**，不需要观察的内部字段不加，减少无效刷新。
 - `@Param` 只在初始化时接收父组件值、之后不再变化的场景配 `@Once`；`@Param` 频繁变化会触发子组件刷新，传入前先确认粒度。
 - 数组/对象嵌套：嵌套类也要 `@ObservedV2` + `@Trace`；整体替换数组会触发更新，修改数组内对象字段依赖该对象字段的 `@Trace`。
-- `@ComponentV2` 组件不能与 `@Component`（V1）组件在同一棵组件树里混用；迁移时整块迁移。
-- `@ObservedV2` 类不要混用 V1 装饰符（`@Observed`、`@State` 等）。
+- 同一新功能内的组件统一用 `@ComponentV2`，不再新增 `@Component`（V1）。存量迁移先查目标 API 版本的官方互操作规则和兼容开关，验证父子状态传播后再推进，不把 V1/V2 跨版本兼容当作混用依据。
+- `@ObservedV2` 类只用 V2 观察机制；不要让 V1、V2 两套观察机制同时管理同一状态。
 - 从 V1 迁移对照：`@State` → `@Local`，`@Prop` → `@Param`，`@Link` → `@Param` + `@Event`（或共享 ViewModel），`@Provide/@Consume` → `@Provider/@Consumer`，`@Observed/@ObjectLink` → `@ObservedV2/@Trace`，`@Watch` → `@Monitor`。
 
 ## 组件与页面生命周期

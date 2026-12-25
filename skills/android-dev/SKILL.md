@@ -1,6 +1,6 @@
 ---
 name: android-dev
-description: Android 开发与排障（Kotlin / Gradle / Jetpack Compose / Room / Hilt / R8 / ANR / targetSdk）。覆盖 Compose 性能优化、MVVM + Clean Architecture + UDF（数据向下、事件向上）、StateFlow 与一次性消息（EventFlow / SideEffect）、导航（优先 Navigation 3，存量用 Navigation Compose 2.8+ 类型安全路由）。当用户涉及 build.gradle.kts、libs.versions.toml、Compose UI 与重组、ViewModel/Flow、模块化、权限适配、卡顿、混淆崩溃、构建失败时使用。Android development and troubleshooting for Kotlin, Gradle, Jetpack Compose, Room, Hilt, R8, ProGuard, ANR, targetSdk, Compose performance, MVVM, Clean Architecture, unidirectional data flow and Navigation 3.
+description: Android/Kotlin 开发与排障。当用户构建或修复 Android 应用的 Gradle build、Jetpack Compose UI、Room/Hilt、Navigation、架构与状态、性能卡顿、R8 混淆或 targetSdk 适配问题时使用。
 license: MIT
 metadata:
   family: mobile

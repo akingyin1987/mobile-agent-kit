@@ -1,6 +1,6 @@
 ---
 name: harmony-dev
-description: HarmonyOS NEXT 开发与排障（ArkTS / ArkUI / Stage 模型 / UIAbility / HAR / HSP / hvigor / ohpm / 权限与签名）。统一使用状态管理 V2（@ComponentV2 / @Local / @Param / @Event / @ObservedV2 / @Trace / @Monitor / @Computed）与 MVVM + UDF 架构，遵循 HarmonyOS 最佳实践（Navigation、多端适配、性能优化、安全隐私）。当用户涉及 .ets 文件、module.json5、oh-package.json5、hvigorw、hdc、DevEco 构建失败或 ArkTS 编译报错时使用。HarmonyOS NEXT development and troubleshooting with ArkTS, ArkUI, state management V2, MVVM, performance, multi-device adaptation, Stage model, hvigor, ohpm, hdc and DevEco Studio.
+description: HarmonyOS NEXT/ArkTS 开发与排障。当用户处理 .ets、ArkUI、Stage 模型、状态管理 V2、MVVM、Navigation、多端适配、性能、权限签名，或 hvigor/ohpm/hdc/DevEco 构建与设备问题时使用。
 license: MIT
 metadata:
   family: mobile
@@ -23,7 +23,7 @@ metadata:
 
 1. 先看 `build-profile.json5`、`oh-package.json5`、`module.json5` 与 DevEco 工程结构，确认 API 版本与现有写法。
 2. 严格符合 ArkTS 语法（无 any/unknown、对象字面量必须有显式类型、无结构类型）。
-3. **状态管理全部使用 V2 修饰符**：`@ComponentV2`、`@Local`、`@Param`、`@Once`、`@Event`、`@ObservedV2` + `@Trace`、`@Monitor`、`@Computed`；新代码不用 `@State`/`@Prop`/`@Link`/`@Observed` 等 V1 装饰符，V1 与 V2 不混用（见 `arkui-state.md`）。
+3. **新代码统一使用 V2 状态管理**：`@ComponentV2`、`@Local`、`@Param`、`@Once`、`@Event`、`@ObservedV2` + `@Trace`、`@Monitor`、`@Computed`；新代码不用 `@State`/`@Prop`/`@Link`/`@Observed` 等 V1 装饰符。存量项目按目标 API 版本的官方互操作规则迁移，不把新代码约定当作平台限制（见 `arkui-state.md`）。
 4. **采用 MVVM + UDF**：页面只渲染与转发用户操作；ViewModel 为 `@ObservedV2` 纯 ArkTS 类，`@Trace` 状态向下，方法调用/`@Event` 事件向上；一次性消息（Toast/弹窗/导航）走回调事件，不放进持久状态（见 `architecture.md`）。
 5. **遵循 HarmonyOS 最佳实践**：新页面用 `Navigation` + `NavPathStack`（大型工程用系统路由表，不新增 `router` 页面）；布局用断点 + `GridRow`/`GridCol` 适配多端；长列表 `LazyForEach` + `cachedCount` + `@Reusable`；`build()` 内不做重计算；权限最小化、敏感数据用 Asset Store Kit / HUKS（见 `best-practices.md`、`performance.md`）。
 6. 遵循 Stage 模型：能力通过 `@kit.*` 导入。

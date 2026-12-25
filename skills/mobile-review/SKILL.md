@@ -1,6 +1,6 @@
 ---
 name: mobile-review
-description: 移动端代码评审与提交前自查（Android / HarmonyOS / KMP）。用于审查 diff、PR 或准备提交的改动，聚焦生命周期、并发、权限隐私、构建体积、安全、跨端边界与可测试性。当用户说"review 一下""帮我看看这个改动""提交前检查"时使用。Mobile code review checklist and pre-commit self-check.
+description: 移动端代码评审与提交前自查，仅用于 Android、HarmonyOS 或 KMP/CMP 项目。当用户要求 review 移动端 diff/PR、检查本次移动端改动或做提交前检查时使用。
 license: MIT
 metadata:
   family: mobile
@@ -20,7 +20,7 @@ metadata:
 ## 高优先级检查
 
 1. **正确性**：边界条件、空值、错误处理、状态恢复（旋转/进程重建）。
-2. **生命周期与内存**：监听/协程/回调是否随生命周期释放；Fragment viewBinding 置空；Flow 用 `repeatOnLifecycle` 收集。
+2. **生命周期与内存**：监听、协程与回调是否随生命周期释放，是否仍持有已销毁的视图或资源。
 3. **线程**：主线程不做 IO / 重计算；共享状态并发访问安全。
 4. **权限与隐私**：权限按需动态申请；不越权收集；敏感数据不落明文日志。
 5. **构建与发布**：R8/混淆 keep 规则、签名配置、flavor 差异、依赖新增是否必要。

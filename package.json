@@ -1,0 +1,16 @@
+{
+  "name": "mobile-agent-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "跨 Agent 移动开发技能包：Android、HarmonyOS 与 KMP/CMP",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test",
+    "sync": "node scripts/sync.mjs",
+    "check": "node scripts/sync.mjs --check"
+  }
+}

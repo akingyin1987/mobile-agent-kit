@@ -1,6 +1,6 @@
 ---
 name: mobile-verify
-description: 移动端构建、安装与测试验证（Android / HarmonyOS / KMP）。用于确认改动是否真正可用：执行 gradle / hvigor / ohpm 构建、lint、单测、安装到模拟器或真机、截图取证。当用户说"验证一下""跑一下测试""构建不过""装到手机上看看"时使用。Build, install, lint, test and verify mobile apps.
+description: 移动端构建与测试验证，仅用于 Android、HarmonyOS 或 KMP/CMP 项目。当用户要求验证移动端改动、运行测试、排查构建失败或将应用安装到模拟器、真机时使用。
 license: MIT
 metadata:
   family: mobile
@@ -14,7 +14,7 @@ metadata:
 ## 原则
 
 1. **先构建，再 lint，再单测**；失败时先看第一条错误，不并发修多个问题。
-2. 长耗时命令作为后台任务运行，方便查看日志。
+2. 长耗时命令在宿主支持异步或后台任务时作为后台任务运行并保留可查看的日志；否则分段或同步执行，并说明限制。
 3. 缺 SDK / 缺设备时如实报告"未验证"，并说明缺少什么，不要假装通过。
 4. 验证结果必须包含：命令、退出状态、关键输出、未覆盖项。
 

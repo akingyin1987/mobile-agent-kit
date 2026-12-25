@@ -25,6 +25,7 @@
 - [ ] 导航：新项目用 Navigation 3（Key 可序列化、`rememberNavBackStack`、页面不直接操作 backStack）；存量 Nav2 用类型安全路由
 - [ ] 页面级 ViewModel 作用域正确（Nav3 需 `rememberViewModelStoreNavEntryDecorator()`），跨页面数据走 repository / 共享 ViewModel
 - [ ] Compose 参数稳定，避免无意义重组；Lazy 列表有稳定 key 与 contentType
+- [ ] Fragment viewBinding 在 `onDestroyView` 后置空，避免持有已销毁视图
 - [ ] 高频状态读取已下放到 lambda（offset / graphicsLayer / drawBehind）
 - [ ] `remember` / `rememberSaveable` 使用得当，配置变更不丢状态
 - [ ] R8 / 序列化 / 反射相关 keep 规则已补

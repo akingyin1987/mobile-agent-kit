@@ -12,7 +12,7 @@ ArkTS 是 TypeScript 的严格子集，很多 TS 写法在 `.ets` 中会直接�
 - 变量声明统一用 `let` / `const`，不使用 `var`。
 - 不使用 `Function` 作为任意可调用类型，用明确的函数类型 `(a: T) => R`。
 
-## 常用写法
+## 常用写法（新代码统一用 V2）
 
 ```ts
 // 明确类型
@@ -22,9 +22,9 @@ interface User {
 }
 
 @Entry
-@Component
+@ComponentV2
 struct UserPage {
-  @State user: User = { id: '1', name: 'guest' };
+  @Local user: User = { id: '1', name: 'guest' };
 
   build() {
     Column() {
@@ -51,4 +51,4 @@ struct UserPage {
 1. 对象字面量缺少类型 → 补 interface/class。
 2. 使用了 `any`/`unknown` → 改为具体类型或泛型。
 3. 导入了不存在的符号 → 确认 Kit 名称与 API 版本。
-4. 装饰器使用位置错误 → 确认 `@Component` / `@Entry` / `@Builder` 的位置与规则。
+4. 装饰器使用位置错误 → 确认 `@Entry` / `@ComponentV2` 修饰 struct，`@Local` / `@Param` 等修饰组件字段；具体限制查目标 API 版本的官方规则。
